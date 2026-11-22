@@ -219,7 +219,7 @@ export const userSystem = {
         this.syncVisuals();
         const loginHint = document.getElementById('login-hint');
         if (loginHint) loginHint.style.display = 'none';
-        alert("欢迎回来 " + this.username);
+        if (this.quietLogin) this.quietLogin = false; else alert("欢迎回来 " + this.username);
     },
 
     saveData: async function() {

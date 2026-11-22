@@ -434,6 +434,12 @@ window.audioManager = audioManager;
 // 设置 userSystem 的依赖（updateResonanceGeometry 和 uiManager）
 setUserSystemDependencies(updateResonanceGeometry, uiManager);
 
+// 网址带 ?autologin=1 时（作品集嵌入用）自动登录「小白」账号，并且不弹「欢迎回来」提示
+if (new URLSearchParams(location.search).get('autologin') === '1') {
+    userSystem.quietLogin = true;
+    userSystem.cheatLogin().catch(err => { userSystem.quietLogin = false; console.warn('自动登录失败', err); });
+}
+
 window.addEventListener('resize', ()=>{ camera.aspect=window.innerWidth/window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
 
 const clock = new THREE.Clock();
